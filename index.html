@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marina del Castillo 115 — Your Mediterranean Escape | Puerto de la Duquesa</title>
+    <meta name="description" content="Stunning 2-bed apartment in Marina del Castillo, Puerto de la Duquesa. Beachfront luxury with pool, sauna, marble interiors, jacuzzi bath, steam shower and private parking.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: { 50: '#fdfbf7', 100: '#f5efe0', 200: '#e8d9bc', 300: '#d4b896', 400: '#c4a06e', 500: '#b8895a' },
+                        ocean: { 50: '#e8f4f8', 100: '#c5e2ec', 200: '#9ecddb', 300: '#6fb3c4', 400: '#4a9aad', 500: '#2d8296', 600: '#236a7d', 700: '#1d5566', 800: '#1a4454', 900: '#153845' },
+                        ink: { 50: '#f7f5f2', 100: '#ebe7e0', 200: '#d8d2c6', 300: '#bdb5a4', 400: '#9c9180', 500: '#7d7265', 600: '#5f584d', 700: '#4a453c', 800: '#3a362f', 900: '#2a2723' }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #1a1612; color: #f7f5f2; overflow-x: hidden; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1612; }
+        ::-webkit-scrollbar-thumb { background: #b8895a; border-radius: 3px; }
+        
+        /* Hero parallax */
+        .hero-section {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Text gradient */
+        .gold-gradient {
+            background: linear-gradient(135deg, #c4a06e 0%, #e8d9bc 50%, #b8895a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
+        .animate-slideRight { animation: slideRight 0.8s ease-out forwards; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Glass effect */
+        .glass { 
+            background: rgba(26, 22, 18, 0.6); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(184, 137, 90, 0.15);
+        }
+        
+        /* Image hover zoom */
+        .img-zoom { overflow: hidden; }
+        .img-zoom img { transition: transform 0.6s ease; }
+        .img-zoom:hover img { transform: scale(1.05); }
+        
+        /* Decorative line */
+        .gold-line { 
+            width: 60px; height: 2px; 
+            background: linear-gradient(90deg, #c4a06e, #e8d9bc);
+        }
+        
+        /* Navigation blur */
+        .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        
+        /* Floating WhatsApp */
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        /* Counter animation */
+        .counter { font-variant-numeric: tabular-nums; }
+        
+        /* Split layout */
+        .split-left { background: linear-gradient(135deg, #1a1612 0%, #2a231d 100%); }
+        
+        /* Overlay gradient */
+        .overlay-gradient {
+            background: linear-gradient(180deg, rgba(26,22,18,0.3) 0%, rgba(26,22,18,0.7) 60%, rgba(26,22,18,0.95) 100%);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(0,0,0,0.95);
+            display: none; align-items: center; justify-content: center;
+            padding: 2rem;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+        
+        /* Feature card hover */
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(184, 137, 90, 0.08);
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(184, 137, 90, 0.3);
+            box-shadow: 0 20px 60px rgba(184, 137, 90, 0.1);
+        }
+        
+        /* Stat counter */
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Quote marks */
+        .quote-mark { font-family: 'Playfair Display', serif; font-size: 6rem; line-height: 0; color: rgba(184,137,90,0.2); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sand-400 to-sand-600 flex items-center justify-center">
+                        <span class="text-ink-900 font-display font-bold text-lg">M</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg font-semibold text-sand-200">Marina del Castillo</span>
+                        <span class="block text-xs text-sand-400 tracking-widest uppercase">Apt. 115</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm text-sand-300 hover:text-sand-100 transition-colors tracking-wide">Home</a>
+                    <a href="#apartment" class="text-sm text-sand-300 hover:text-sand-100 transition-colors tracking-wide">Apartment</a>
+                    <a href="#amenities" class="text-sm text-sand-300 hover:text-sand-100 transition-colors tracking-wide">Amenities</a>
+                    <a href="#location" class="text-sm text-sand-300 hover:text-sand-100 transition-colors tracking-wide">Location</a>
+                    <a href="#gallery" class="text-sm text-sand-300 hover:text-sand-100 transition-colors tracking-wide">Gallery</a>
+                    <a href="#contact" class="px-5 py-2 bg-gradient-to-r from-sand-500 to-sand-600 text-ink-900 text-sm font-semibold rounded-full hover:shadow-lg hover:shadow-sand-500/25 transition-all">Enquire Now</a>
+                </div>
+                <button id="mobile-toggle" class="md:hidden text-sand-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-sand-700/20">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#home" class="block text-sand-300 py-2">Home</a>
+                <a href="#apartment" class="block text-sand-300 py-2">Apartment</a>
+                <a href="#amenities" class="block text-sand-300 py-2">Amenities</a>
+                <a href="#location" class="block text-sand-300 py-2">Location</a>
+                <a href="#gallery" class="block text-sand-300 py-2">Gallery</a>
+                <a href="#contact" class="block text-sand-300 py-2">Enquire Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-end pb-20">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Puerto de la Duquesa beachfront" 
+                 class="w-full h-full object-cover">
+            <div class="overlay-gradient absolute inset-0"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <div class="gold-line mb-8 animate-fadeInUp"></div>
+                <p class="text-sand-400 uppercase tracking-[0.3em] text-sm mb-4 animate-fadeInUp delay-100">Puerto de la Duquesa, Málaga — Costa del Sol</p>
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-tight mb-6 animate-fadeInUp delay-200">
+                    <span class="text-sand-100">Live the</span><br>
+                    <span class="gold-gradient italic">Mediterranean</span><br>
+                    <span class="text-sand-100">Dream</span>
+                </h1>
+                <p class="text-sand-300 text-lg md:text-xl max-w-xl mb-10 leading-relaxed animate-fadeInUp delay-300">
+                    A stunning two-bedroom beachfront apartment in the prestigious Marina del Castillo complex — where luxury meets the azure waters of southern Spain.
+                </p>
+                <div class="flex flex-wrap gap-4 animate-fadeInUp delay-400">
+                    <a href="#apartment" class="px-8 py-4 bg-gradient-to-r from-sand-500 to-sand-600 text-ink-900 font-semibold rounded-full hover:shadow-xl hover:shadow-sand-500/25 transition-all inline-flex items-center gap-2">
+                        Explore Apartment
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border border-sand-400/40 text-sand-200 font-semibold rounded-full hover:bg-sand-400/10 transition-all">
+                        Arrange Viewing
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- Quick Stats Bar -->
+    <section class="relative z-20 -mt-1">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="glass rounded-2xl -mt-16 mb-12 p-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <span class="stat-number text-4xl font-display text-sand-400 block">2</span>
+                    <span class="text-sand-400/70 text-sm uppercase tracking-wider">Bedrooms</span>
+                </div>
+                <div class="text-center reveal">
+                    <span class="stat-number text-4xl font-display text-sand-400 block">2</span>
+                    <span class="text-sand-400/70 text-sm uppercase tracking-wider">Bathrooms</span>
+                </div>
+                <div class="text-center reveal">
+                    <span class="stat-number text-4xl font-display text-sand-400 block">90m²</span>
+                    <span class="text-sand-400/70 text-sm uppercase tracking-wider">Living Space</span>
+                </div>
+                <div class="text-center reveal">
+                    <span class="stat-number text-4xl font-display text-sand-400 block">Beach</span>
+                    <span class="text-sand-400/70 text-sm uppercase tracking-wider">Front Row</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Apartment -->
+    <section id="apartment" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="gold-line mb-6"></div>
+                    <p class="text-sand-500 uppercase tracking-[0.2em] text-sm mb-4">Apartment 115</p>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-sand-100 mb-8 leading-tight">
+                        A Home of<br><span class="gold-gradient italic">Exceptional</span> Distinction
+                    </h2>
+                    <p class="text-sand-300 leading-relaxed mb-6">
+                        Step into 115 Marina del Castillo and discover a sanctuary of modern elegance on the sun-drenched Costa del Sol. This meticulously maintained apartment offers the perfect blend of contemporary luxury and Mediterranean charm — a place where every detail has been considered for your absolute comfort.
+                    </p>
+                    <p class="text-sand-300 leading-relaxed mb-8">
+                        The open-plan living and dining area flows seamlessly onto a private balcony, where you can savour your morning coffee with views across the sapphire waters of the Mediterranean. The separate designer kitchen is fully equipped with every modern appliance, while two beautifully appointed bedrooms — each with their own bathroom — provide ample space for family or friends.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">Marble Floors</span>
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">Smart Home</span>
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">HVAC</span>
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">Jacuzzi Bath</span>
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">Steam Shower</span>
+                        <span class="px-4 py-2 bg-sand-500/10 border border-sand-500/20 rounded-full text-sand-300 text-sm">Electric Shutters</span>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" 
+                             alt="Luxury modern apartment interior" 
+                             class="rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]">
+                        <div class="absolute -bottom-6 -left-6 glass rounded-xl p-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-ocean-500/20 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sand-100 font-semibold">Private Parking</p>
+                                    <p class="text-sand-400 text-sm">Underground & Secure</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Living -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Open Plan Living</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Light-filled open-plan dining and sitting room with floor-to-ceiling glass doors opening onto your private balcony with sea glimpses.</p>
+                </div>
+                <!-- Kitchen -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Separate Kitchen</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Fully fitted modern kitchen with dishwasher, washing machine, oven, hob, fridge/freezer and all the mod cons you could need.</p>
+                </div>
+                <!-- Bedrooms -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Two Master Suites</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Two generous double bedrooms, each with ample storage. The master bedroom features direct balcony access and an en-suite bathroom.</p>
+                </div>
+                <!-- Balcony -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Private Balcony</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Your own piece of Mediterranean heaven — enjoy al fresco dining, morning coffee or evening sundowners with stunning sea and marina views.</p>
+                </div>
+                <!-- Bathrooms -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Spa Bathrooms</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Marble-clad en-suite with jacuzzi bath and steam shower. Family bathroom with premium fixtures and rainfall shower.</p>
+                </div>
+                <!-- Smart -->
+                <div class="feature-card bg-ink-800/50 rounded-2xl p-8 reveal">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sand-500/20 to-sand-600/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-sand-100 mb-3">Smart Home Tech</h3>
+                    <p class="text-sand-400 text-sm leading-relaxed">Central touchscreen home control system managing lighting, climate (HVAC), and electric window shutters throughout.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Width Image - Complex -->
+    <section class="relative py-4">
+        <div class="relative img-zoom rounded-none overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Marina del Castillo complex" 
+                 class="w-full h-[60vh] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-ink-900/90 to-transparent flex items-center">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+                    <div class="max-w-xl">
+                        <div class="gold-line mb-6"></div>
+                        <h2 class="font-display text-4xl md:text-5xl font-semibold text-sand-100 mb-4">The Marina del Castillo Complex</h2>
+                        <p class="text-sand-300 text-lg leading-relaxed">A beachfront haven of low-rise apartments with glass balconies, beautifully maintained communal gardens, a stunning swimming pool, sauna, and 24-hour security. Direct access to the promenade and Blue Flag beach.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section id="amenities" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="gold-line mx-auto mb-6"></div>
+                <p class="text-sand-500 uppercase tracking-[0.2em] text-sm mb-4">Apartment Features</p>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold text-sand-100">Every Comfort<br><span class="gold-gradient italic">Considered</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Jacuzzi Bath</h4>
+                        <p class="text-sand-400 text-sm">Relaxing deep-fill jacuzzi in the en-suite</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Steam Shower</h4>
+                        <p class="text-sand-400 text-sm">Luxury steam shower enclosure</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Marble Throughout</h4>
+                        <p class="text-sand-400 text-sm">Premium marble floors and wall tiles</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Home Control Touchscreen</h4>
+                        <p class="text-sand-400 text-sm">Smart central control for all systems</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">HVAC Air Conditioning</h4>
+                        <p class="text-sand-400 text-sm">Full climate control throughout</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Electric Shutters</h4>
+                        <p class="text-sand-400 text-sm">One-touch privacy and shade</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Underground Parking</h4>
+                        <p class="text-sand-400 text-sm">Private secure parking space included</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Fully Equipped Kitchen</h4>
+                        <p class="text-sand-400 text-sm">Dishwasher, washing machine, oven, hob</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Flat Screen TV</h4>
+                        <p class="text-sand-400 text-sm">Living area entertainment system</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Communal Pool</h4>
+                        <p class="text-sand-400 text-sm">Large shared pool with sun loungers</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">Sauna</h4>
+                        <p class="text-sand-400 text-sm">On-site communal sauna</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 reveal">
+                    <div class="w-10 h-10 bg-ocean-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                        <svg class="w-5 h-5 text-ocean-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sand-100 font-semibold mb-1">24hr Security</h4>
+                        <p class="text-sand-400 text-sm">Gated complex with round-the-clock security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 lg:py-32 bg-ink-800/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="gold-line mx-auto mb-6"></div>
+                <p class="text-sand-500 uppercase tracking-[0.2em] text-sm mb-4">Perfectly Positioned</p>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold text-sand-100">The <span class="gold-gradient italic">Ultimate Location</span></h2>
+                <p class="text-sand-300 mt-4 max-w-2xl mx-auto">Nestled on the unspoiled western Costa del Sol, Puerto de la Duquesa offers the perfect blend of authentic Spain and modern convenience — all without the crowds of busier resorts.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Beach Card -->
+                <div class="img-zoom rounded-2xl overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" 
+                         alt="Blue Flag beach near Duquesa" 
+                         class="w-full h-72 object-cover">
+                    <div class="p-6 bg-ink-800/80">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-5 h-5 text-ocean-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/></svg>
+                            <h3 class="font-display text-xl font-semibold text-sand-100">Blue Flag Beach</h3>
+                        </div>
+                        <p class="text-sand-400 text-sm">Direct access to the pristine Blue Flag beach — crystal-clear waters, golden sand, and a lively chiringuito scene. Quiet even in summer.</p>
+                    </div>
+                </div>
+                <!-- Marina Card -->
+                <div class="img-zoom rounded-2xl overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" 
+                         alt="Puerto de la Duquesa marina" 
+                         class="w-full h-72 object-cover">
+                    <div class="p-6 bg-ink-800/80">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-5 h-5 text-ocean-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM4 9h12v2H4V9zm0 3h12v2H4v-2z"/></svg>
+                            <h3 class="font-display text-xl font-semibold text-sand-100">Duquesa Marina</h3>
+                        </div>
+                        <p class="text-sand-400 text-sm">A 5-minute walk to the picturesque marina with 328 berths, waterfront restaurants, tapas bars, and evening entertainment.</p>
+                    </div>
+                </div>
+                <!-- Castle Card -->
+                <div class="img-zoom rounded-2xl overflow-hidden reveal">
+                    <img src="https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?auto=format&fit=crop&w=800&q=80" 
+                         alt="Castillo de la Duquesa" 
+                         class="w-full h-72 object-cover">
+                    <div class="p-6 bg-ink-800/80">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-5 h-5 text-ocean-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2L2 6v2h16V6l-8-4zm0 14a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                            <h3 class="font-display text-xl font-semibold text-sand-100">Castillo & Old Town</h3>
+                        </div>
+                        <p class="text-sand-400 text-sm">The 18th-century Castillo de la Duquesa and charming old village are moments away — Roman ruins, museums, and authentic Spanish tapas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                <div>
+                    <h3 class="font-display text-3xl font-semibold text-sand-100 mb-6">Getting Here & Around</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-sand-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sand-100 font-semibold">Málaga Airport — 60 mins</h4>
+                                <p class="text-sand-400 text-sm">Direct motorway access along the scenic Costa del Sol</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-sand-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sand-100 font-semibold">Gibraltar Airport — 45 mins</h4>
+                                <p class="text-sand-400 text-sm">Convenient for UK visitors with regular London flights</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-sand-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sand-100 font-semibold">La Duquesa Golf — 5 mins</h4>
+                                <p class="text-sand-400 text-sm">18-hole golf course and country club on your doorstep</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-sand-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sand-100 font-semibold">Marbella & Puerto Banús — 25 mins</h4>
+                                <p class="text-sand-400 text-sm">World-class dining, shopping and nightlife within easy reach</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-8">
+                    <h4 class="font-display text-xl font-semibold text-sand-100 mb-4">What Makes Duquesa Special</h4>
+                    <ul class="space-y-3 text-sand-300 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            One of the Costa del Sol's best-kept secrets — authentic Spain without the tourist crowds
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            Blue Flag marina recognised as one of Europe's finest
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            328-berth marina still home to working fishermen — authenticity guaranteed
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            Stunning seafront promenade stretching for miles
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            Excellent value compared to Marbella — yet only 25 minutes away
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            Year-round sunshine with over 320 days of sun
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-sand-500 mt-1">◆</span>
+                            Rich history: Roman ruins, an 18th-century fortress, and ancient fishing traditions
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="gold-line mx-auto mb-6"></div>
+                <p class="text-sand-500 uppercase tracking-[0.2em] text-sm mb-4">Photo Gallery</p>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold text-sand-100">Discover the <span class="gold-gradient italic">Beauty</span></h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="col-span-2 row-span-2 img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" 
+                         alt="Luxury apartment exterior" 
+                         class="w-full h-full object-cover"
+                         data-src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" 
+                         alt="Modern luxury bedroom" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" 
+                         alt="Costa del Sol beach" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" 
+                         alt="Mediterranean pool" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" 
+                         alt="Marina at sunset" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="col-span-2 img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" 
+                         alt="Spanish marina waterfront" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=600&q=80" 
+                         alt="Spanish castle fortress" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=1920&q=80">
+                </div>
+                <div class="img-zoom rounded-2xl overflow-hidden cursor-pointer reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=600&q=80" 
+                         alt="Luxury spa bathroom" 
+                         class="w-full h-48 object-cover"
+                         data-src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1920&q=80">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="py-24 bg-gradient-to-b from-ocean-900/30 to-ink-900">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+            <span class="quote-mark">"</span>
+            <blockquote class="font-display text-2xl md:text-3xl text-sand-100 italic leading-relaxed -mt-8">
+                We fell in love with Duquesa the moment we arrived. The apartment is stunning — marble floors, jacuzzi bath, and that balcony with a glass of wine watching the sunset. We're already planning our return.
+            </blockquote>
+            <div class="mt-8 flex items-center justify-center gap-3">
+                <div class="w-12 h-12 bg-sand-500/20 rounded-full flex items-center justify-center">
+                    <span class="text-sand-400 font-display">SM</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-sand-100 font-semibold">Sarah & Michael</p>
+                    <p class="text-sand-400 text-sm">Manchester, UK — Holidaymakers, Summer 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <div class="gold-line mb-6"></div>
+                    <p class="text-sand-500 uppercase tracking-[0.2em] text-sm mb-4">Get in Touch</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-semibold text-sand-100 mb-6">
+                        Make It <span class="gold-gradient italic">Yours</span>
+                    </h2>
+                    <p class="text-sand-300 leading-relaxed mb-8">
+                        Whether you're looking for a dream holiday home, a lucrative rental investment, or a permanent Mediterranean base — Apartment 115 Marina del Castillo is ready to welcome you.
+                    </p>
+                    <p class="text-sand-300 leading-relaxed mb-10">
+                        Contact us today to arrange a viewing, request more information, or simply have a conversation about your Mediterranean future.
+                    </p>
+                    <div class="space-y-4">
+                        <!-- Email Button -->
+                        <a href="mailto:info@marinadelcastillo115.com?subject=Enquiry%20-%20Apartment%20115%20Marina%20del%20Castillo" 
+                           class="flex items-center gap-4 px-6 py-4 bg-ink-800/80 border border-sand-500/20 rounded-xl hover:border-sand-500/50 hover:bg-sand-500/5 transition-all group">
+                            <div class="w-12 h-12 bg-sand-500/10 rounded-xl flex items-center justify-center group-hover:bg-sand-500/20 transition-colors">
+                                <svg class="w-6 h-6 text-sand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sand-100 font-semibold">Email Us</p>
+                                <p class="text-sand-400 text-sm">info@marinadelcastillo115.com</p>
+                            </div>
+                            <svg class="w-5 h-5 text-sand-500 ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <!-- WhatsApp Button -->
+                        <a href="https://wa.me/34600000000?text=Hi%2C%20I%27m%20interested%20in%20Apartment%20115%20Marina%20del%20Castillo%20in%20Puerto%20de%20la%20Duquesa" 
+                           class="flex items-center gap-4 px-6 py-4 bg-[#25D366]/10 border border-[#25D366]/30 rounded-xl hover:bg-[#25D366]/20 hover:border-[#25D366]/60 transition-all group">
+                            <div class="w-12 h-12 bg-[#25D366]/10 rounded-xl flex items-center justify-center group-hover:bg-[#25D366]/20 transition-colors">
+                                <svg class="w-6 h-6 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sand-100 font-semibold">WhatsApp Us</p>
+                                <p class="text-sand-400 text-sm">+34 600 000 000</p>
+                            </div>
+                            <svg class="w-5 h-5 text-[#25D366] ml-auto group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                    <div class="mt-10 p-6 glass rounded-xl">
+                        <h4 class="font-display text-lg font-semibold text-sand-100 mb-3">The Address</h4>
+                        <p class="text-sand-300 text-sm leading-relaxed">
+                            Apartment 115, Marina del Castillo<br>
+                            Puerto de la Duquesa<br>
+                            Manilva, Málaga<br>
+                            Costa del Sol, Spain
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="glass rounded-2xl overflow-hidden h-full min-h-[400px]">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d51307.28643949!2d-5.24!3d36.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0e82e0e0e0e0e0%3A0x0!2sPuerto%20de%20la%20Duquesa!5e0!3m2!1sen!2ses!4v1"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 400px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-sand-800/50 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sand-400 to-sand-600 flex items-center justify-center">
+                        <span class="text-ink-900 font-display font-bold text-lg">M</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg font-semibold text-sand-200">Marina del Castillo 115</span>
+                        <span class="block text-xs text-sand-500">Puerto de la Duquesa, Spain</span>
+                    </div>
+                </div>
+                <p class="text-sand-500 text-sm text-center">© 2026 Marina del Castillo 115. All rights reserved. Crafted with care on the Costa del Sol.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#home" class="text-sand-400 hover:text-sand-200 text-sm transition-colors">Home</a>
+                    <span class="text-sand-700">|</span>
+                    <a href="#contact" class="text-sand-400 hover:text-sand-200 text-sm transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
+        <a href="https://wa.me/34600000000?text=Hi%2C%20I%27m%20interested%20in%20Apartment%20115%20Marina%20del%20Castillo" 
+           target="_blank"
+           class="floating-btn w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg shadow-[#25D366]/25 hover:scale-110 transition-transform"
+           title="Contact via WhatsApp">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:info@marinadelcastillo115.com?subject=Enquiry%20-%20Apartment%20115%20Marina%20del%20Castillo" 
+           class="floating-btn w-14 h-14 bg-gradient-to-br from-sand-500 to-sand-600 rounded-full flex items-center justify-center shadow-lg shadow-sand-500/25 hover:scale-110 transition-transform"
+           title="Send Email"
+           style="animation-delay: 0.5s;">
+            <svg class="w-6 h-6 text-ink-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'nav-blur');
+            } else {
+                navbar.classList.remove('glass', 'nav-blur');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Lightbox
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightbox-img').src = img.getAttribute('data-src') || img.src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
